@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyMate AI – Personal Study Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== SIDEBAR NAV ===== -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text">StudyMate AI</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">🏠</span><span>Dashboard</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-page="chat">
+        <span class="nav-icon">💬</span><span>AI Study Chat</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-page="summarize">
+        <span class="nav-icon">📝</span><span>Summarizer</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-page="quiz">
+        <span class="nav-icon">❓</span><span>Practice Questions</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-page="tips">
+        <span class="nav-icon">💡</span><span>Study Tips</span>
+      </a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <span class="demo-badge" id="modeBadge">Demo Mode</span>
+    </div>
+  </nav>
+
+  <!-- ===== TOP BAR (mobile) ===== -->
+  <header class="topbar">
+    <button class="hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
+    <span class="topbar-title">StudyMate AI</span>
+    <span class="demo-badge-mobile" id="modeBadgeMobile">Demo</span>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h1>Welcome back, Student! 👋</h1>
+        <p class="subtitle">What would you like to study today?</p>
+      </div>
+      <div class="cards-grid">
+        <div class="feature-card" data-target="chat">
+          <div class="card-icon">💬</div>
+          <h3>AI Study Chat</h3>
+          <p>Ask any academic question and get a clear, step-by-step explanation instantly.</p>
+          <button class="btn-primary">Start Chatting</button>
+        </div>
+        <div class="feature-card" data-target="summarize">
+          <div class="card-icon">📝</div>
+          <h3>Summarizer</h3>
+          <p>Paste your notes or textbook text and get a concise summary of key points.</p>
+          <button class="btn-primary">Summarize Now</button>
+        </div>
+        <div class="feature-card" data-target="quiz">
+          <div class="card-icon">❓</div>
+          <h3>Practice Questions</h3>
+          <p>Generate custom practice questions on any topic to test your understanding.</p>
+          <button class="btn-primary">Generate Quiz</button>
+        </div>
+        <div class="feature-card" data-target="tips">
+          <div class="card-icon">💡</div>
+          <h3>Study Tips</h3>
+          <p>Discover proven study strategies and techniques to boost your performance.</p>
+          <button class="btn-primary">Get Tips</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI STUDY CHAT -->
+    <section class="page" id="page-chat">
+      <div class="page-header">
+        <h1>💬 AI Study Chat</h1>
+        <p class="subtitle">Ask anything about your academic subjects.</p>
+      </div>
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="message bot-message">
+            <div class="message-bubble">
+              Hello! I'm your AI study assistant. Ask me anything — a concept, a formula, a historical event, or any subject you're studying. I'm here to help! 🎓
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" class="chat-input" placeholder="e.g. Explain Newton's second law of motion…" autocomplete="off" />
+          <button class="btn-send" id="chatSend">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMARIZER -->
+    <section class="page" id="page-summarize">
+      <div class="page-header">
+        <h1>📝 Summarizer</h1>
+        <p class="subtitle">Paste your text below and get the key points instantly.</p>
+      </div>
+      <div class="tool-container">
+        <label class="field-label" for="summarizeInput">Your Text</label>
+        <textarea id="summarizeInput" class="textarea-input" rows="10" placeholder="Paste your lecture notes, textbook paragraph, or any learning material here…"></textarea>
+        <button class="btn-primary btn-full" id="summarizeBtn">📝 Summarize</button>
+        <div class="result-box hidden" id="summarizeResult">
+          <h3 class="result-title">Key Points</h3>
+          <div id="summarizeOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICE QUESTIONS -->
+    <section class="page" id="page-quiz">
+      <div class="page-header">
+        <h1>❓ Practice Questions</h1>
+        <p class="subtitle">Pick a topic and generate practice questions to test yourself.</p>
+      </div>
+      <div class="tool-container">
+        <label class="field-label" for="quizTopic">Topic</label>
+        <input type="text" id="quizTopic" class="text-input" placeholder="e.g. Photosynthesis, World War II, Calculus derivatives…" />
+        <div class="row-inline">
+          <div class="field-group">
+            <label class="field-label" for="quizSubject">Subject Area</label>
+            <select id="quizSubject" class="select-input">
+              <option value="general">General</option>
+              <option value="science">Science</option>
+              <option value="math">Mathematics</option>
+              <option value="history">History</option>
+              <option value="literature">Literature</option>
+              <option value="computer science">Computer Science</option>
+              <option value="economics">Economics</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="quizCount">Number of Questions</label>
+            <select id="quizCount" class="select-input">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary btn-full" id="quizBtn">❓ Generate Questions</button>
+        <div class="result-box hidden" id="quizResult">
+          <h3 class="result-title">Practice Questions</h3>
+          <div id="quizOutput"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDY TIPS -->
+    <section class="page" id="page-tips">
+      <div class="page-header">
+        <h1>💡 Study Tips</h1>
+        <p class="subtitle">Personalized strategies to help you study smarter, not harder.</p>
+      </div>
+      <div class="tool-container">
+        <label class="field-label" for="tipsChallenge">What's your biggest study challenge?</label>
+        <input type="text" id="tipsChallenge" class="text-input" placeholder="e.g. I keep forgetting what I study, I can't focus for long, exam anxiety…" />
+        <div class="field-group">
+          <label class="field-label" for="tipsStyle">Your learning style</label>
+          <select id="tipsStyle" class="select-input">
+            <option value="visual">Visual (diagrams, charts)</option>
+            <option value="auditory">Auditory (listening, discussion)</option>
+            <option value="reading/writing">Reading / Writing</option>
+            <option value="kinesthetic">Kinesthetic (hands-on practice)</option>
+          </select>
+        </div>
+        <button class="btn-primary btn-full" id="tipsBtn">💡 Get My Tips</button>
+        <div class="result-box hidden" id="tipsResult">
+          <h3 class="result-title">Your Personalized Study Tips</h3>
+          <div id="tipsOutput"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay hidden" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>Thinking…</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
