@@ -331,6 +331,40 @@ html, body {
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ===== LANGUAGE TOGGLE ===== */
+.lang-toggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.lang-btn {
+  flex: 1;
+  background: rgba(255,255,255,.1);
+  color: rgba(255,255,255,.7);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.lang-btn:hover  { background: rgba(255,255,255,.2); color: var(--white); }
+.lang-btn.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.topbar-right { display: flex; align-items: center; gap: 6px; }
+.lang-btn-mobile {
+  background: rgba(255,255,255,.1);
+  color: rgba(255,255,255,.8);
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+}
+.lang-btn-mobile.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+
 /* ===== UTILITY ===== */
 .hidden { display: none !important; }
 
