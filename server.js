@@ -79,7 +79,6 @@ app.post('/api/summarize', async (req, res) => {
     const system = `You are a study assistant. Summarize the given text into 5 concise bullet-point key points that a student can quickly review. 
 Return ONLY a JSON array of strings, e.g. ["Point 1", "Point 2", ...]`;
     const raw = await openAIChat([{ role: 'user', content: text }], system);
-    // Parse JSON safely
     const match = raw.match(/\[[\s\S]*\]/);
     const points = match ? JSON.parse(match[0]) : [raw];
     res.json({ points });
