@@ -128,12 +128,15 @@ function t(key) { return (I18N[currentLang] || I18N.en)[key] || key; }
 function setLang(lang) {
   currentLang = lang;
   localStorage.setItem('lang', lang);
+  // Update active button states
   ['btnEN','btnEN_m'].forEach(id => { const el=document.getElementById(id); if(el) el.classList.toggle('active', lang==='en'); });
   ['btnID','btnID_m'].forEach(id => { const el=document.getElementById(id); if(el) el.classList.toggle('active', lang==='id'); });
+  // Translate all data-i18n elements
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     el.textContent = t(key);
   });
+  // Update placeholders
   const ci = document.getElementById('chatInput');
   if(ci) ci.placeholder = t('chat_placeholder');
   const si = document.getElementById('summarizeInput');
@@ -142,14 +145,17 @@ function setLang(lang) {
   if(qt) qt.placeholder = t('quiz_topic_placeholder');
   const tc = document.getElementById('tipsChallenge');
   if(tc) tc.placeholder = t('tips_challenge_placeholder');
+  // Update loading text
   const lt = document.getElementById('loadingText');
   if(lt) lt.textContent = t('loading');
+  // Update chat welcome message
   const cw = document.getElementById('chatWelcome');
   if(cw) cw.textContent = t('chat_welcome');
+  // Update mode badge
   const mb = document.getElementById('modeBadge');
   if(mb) mb.textContent = isLiveMode ? t('live_mode') : t('demo_mode');
   const mbm = document.getElementById('modeBadgeMobile');
-  if(mbm) mbm.textContent = isLiveMode ? '🟢' : 'Demo';
+  if(mbm) mbm.textContent = isLiveMode ? '🟢' : (lang==='id' ? 'Demo' : 'Demo');
 }
 
 // ===== DEMO RESPONSES =====
@@ -197,16 +203,12 @@ const DEMO = {
     if (q.includes('geografi') || q.includes('geography') || q.includes('peta') || q.includes('map') || q.includes('wilayah') || q.includes('lingkungan hidup'))
       return `**Geografi (Geography)**\n\nGeografi adalah ilmu yang mempelajari permukaan bumi, lingkungan, dan hubungan manusia dengan ruang.\n\n**Dua Cabang Utama:**\n• **Geografi Fisik** — Mempelajari alam: iklim, tanah, air, vegetasi, geomorfologi\n• **Geografi Manusia** — Mempelajari aktivitas manusia: pemukiman, ekonomi, migrasi\n\n**Konsep Dasar:**\n• **Lokasi** — Absolut (koordinat) dan relatif (terhadap tempat lain)\n• **Tempat** — Karakteristik fisik dan manusia suatu daerah\n• **Wilayah** — Area dengan karakteristik yang sama\n• **Skala** — Lokal, regional, nasional, global\n• **Interaksi Manusia-Lingkungan** — Adaptasi, modifikasi, ketergantungan\n\n**Alat Geografi:** Peta, GPS, GIS (Geographic Information System), Pengindraan Jauh\n\n**Isu Global:** perubahan iklim, deforestasi, urbanisasi, bencana alam`;
     if (q.includes('filsafat') || q.includes('philosophy') || q.includes('etika') || q.includes('ethics') || q.includes('logika') || q.includes('logic') || q.includes('metafisika'))
-      return `**Filsafat (Philosophy)**\n\nFilsafat adalah ilmu yang mengkaji pertanyaan-pertanyaan mendasar tentang keberadaan, pengetahuan, nilai, dan realitas.\n\n**Cabang Filsafat:**\n• **Metafisika** — Apa hakikat realitas? (Ada, waktu, ruang, sebab-akibat)\n• **Epistemologi** — Apa itu pengetahuan? Bagaimana kita tahu sesuatu?\n• **Etika** — Apa yang baik dan benar? Bagaimana seharusnya kita bertindak?\n• **Logika** — Aturan penalaran yang valid dan konsisten\n• **Estetika** — Apa itu keindahan dan seni?\n• **Filsafat Politik** — Keadilan, kebebasan, dan kekuasaan\n\n**Aliran Filsafat:**\n• **Rasionalisme** — Pengetahuan dari akal (Descartes, Spinoza)\n• **Empirisme** — Pengetahuan dari pengalaman (Locke, Hume)\n• **
-
-_[Continuing response due to length limit...]_
-
-Lanjutan File 4 — `public/app.js` (sambungan dari sebelumnya):
-
-```javascript
+      return `**Filsafat (Philosophy)**\n\nFilsafat adalah ilmu yang mengkaji pertanyaan-pertanyaan mendasar tentang keberadaan, pengetahuan, nilai, dan realitas.\n\n**Cabang Filsafat:**\n• **Metafisika** — Apa hakikat realitas? (Ada, waktu, ruang, sebab-akibat)\n• **Epistemologi** — Apa itu pengetahuan? Bagaimana kita tahu sesuatu?\n• **Etika** — Apa yang baik dan benar? Bagaimana seharusnya kita bertindak?\n• **Logika** — Aturan penalaran yang valid dan konsisten\n• **Estetika** — Apa itu keindahan dan seni?\n• **Filsafat Politik** — Keadilan, kebebasan, dan kekuasaan\n\n**Aliran Filsafat:**\n• **Rasionalisme** — Pengetahuan dari akal (Descartes, Spinoza)\n• **Empirisme** — Pengetahuan dari pengalaman (Locke, Hume)\n• **Eksistensialisme** — Manusia menciptakan makna sendiri (Sartre, Camus)\n• **Pragmatisme** — Kebenaran diukur dari kegunaannya (James, Dewey)\n\n**Tokoh:** Socrates, Plato, Aristoteles, Kant, Nietzsche, Descartes`;
     if (q.includes('pendidikan') || q.includes('education') || q.includes('pedagogi') || q.includes('kurikulum') || q.includes('curriculum') || q.includes('belajar mengajar'))
       return `**Ilmu Pendidikan (Education)**\n\nIlmu Pendidikan mempelajari proses belajar-mengajar, pengembangan kurikulum, dan kebijakan pendidikan.\n\n**Cabang Ilmu Pendidikan:**\n• **Pedagogik** — Ilmu dan seni mengajar\n• **Psikologi Pendidikan** — Bagaimana siswa belajar dan berkembang\n• **Kurikulum** — Perencanaan isi dan tujuan pembelajaran\n• **Teknologi Pendidikan** — Penggunaan media dan teknologi dalam pembelajaran\n• **Administrasi Pendidikan** — Pengelolaan institusi pendidikan\n\n**Teori Belajar:**\n• **Behaviorisme** — Belajar = perubahan perilaku (Skinner, Pavlov)\n• **Kognitivisme** — Belajar = proses mental (Piaget, Vygotsky)\n• **Konstruktivisme** — Siswa membangun pengetahuan sendiri (Dewey)\n• **Humanisme** — Belajar berpusat pada kebutuhan siswa (Maslow, Rogers)\n\n**Tokoh:** Ki Hajar Dewantara, John Dewey, Paulo Freire, Jean Piaget\n\n**Prinsip Ki Hajar Dewantara:** Ing Ngarso Sung Tulodo, Ing Madyo Mangun Karso, Tut Wuri Handayani`;
-    return `**Pertanyaan bagus!** 📖\n\nSaya sedang berjalan dalam Demo Mode. Untuk pertanyaan tentang: **"${question}"**\n\nTopik yang tersedia (20+ topik):\n• Ilmu Politik / Demokrasi / Pemerintahan\n• Antropologi / Budaya / Etnografi\n• Geografi / Peta / Lingkungan\n• Filsafat / Etika / Logika\n• Pendidikan / Kurikulum / Pedagogi\n• Fisika / Kimia / Biologi\n• Matematika / Statistika / Kalkulus\n• Ekonomi / Manajemen / Bisnis\n• Hukum / Komunikasi / Sosiologi\n• Psikologi / Sejarah\n• Hubungan Internasional\n• Newton / Fotosintesis / DNA\n• Algoritma / Programming`;
+    if (q.includes('kesejahteraan sosial') || q.includes('social welfare') || q.includes('pekerjaan sosial') || q.includes('social work') || q.includes('pekerja sosial') || q.includes('kemiskinan') || q.includes('poverty') || q.includes('kebijakan sosial') || q.includes('social policy'))
+      return `**Ilmu Kesejahteraan Sosial (Social Welfare / Social Work)**\n\nIlmu Kesejahteraan Sosial adalah disiplin ilmu yang mempelajari upaya terencana untuk meningkatkan kualitas hidup manusia, terutama kelompok yang rentan dan membutuhkan bantuan.\n\n**Definisi Penting:**\n• **Kesejahteraan Sosial** — Kondisi terpenuhinya kebutuhan material, spiritual, dan sosial warga negara agar dapat hidup layak dan berkembang (UU No. 11 Tahun 2009)\n• **Pekerjaan Sosial (Social Work)** — Profesi yang membantu individu, keluarga, dan komunitas meningkatkan kemampuan mereka dalam memecahkan masalah sosial\n\n**Fokus Utama Studi:**\n• Kemiskinan dan ketimpangan sosial\n• Perlindungan anak dan kekerasan dalam rumah tangga\n• Lansia dan disabilitas\n• Korban bencana alam dan pengungsi\n• Narkoba, HIV/AIDS, dan masalah kesehatan sosial\n• Pemberdayaan masyarakat (community development)\n\n**Metode Intervensi Pekerjaan Sosial:**\n• **Social Casework** — Penanganan individu/keluarga secara langsung\n• **Social Group Work** — Kerja melalui kelompok untuk perubahan perilaku\n• **Community Organization** — Pengorganisasian masyarakat untuk pemberdayaan kolektif\n• **Social Action** — Advokasi kebijakan dan perubahan struktural\n• **Social Research** — Penelitian masalah sosial sebagai dasar kebijakan\n\n**Nilai Dasar Pekerjaan Sosial:**\n• Martabat dan harga diri manusia (human dignity)\n• Keadilan sosial (social justice)\n• Kepentingan terbaik klien (client's best interest)\n• Kerahasiaan (confidentiality)\n• Pemberdayaan (empowerment), bukan ketergantungan\n\n**Teori yang Digunakan:**\n• **Teori Sistem** — Manusia dipahami dalam konteks keluarga, komunitas, dan masyarakat\n• **Teori Ekologi** — Interaksi antara individu dan lingkungannya (Bronfenbrenner)\n• **Teori Kekuatan (Strengths Perspective)** — Fokus pada potensi klien, bukan hanya masalahnya\n• **Teori Konflik** — Ketimpangan sosial sebagai akar masalah kemiskinan\n• **Teori Feminis** — Perspektif gender dalam ketidakadilan sosial\n\n**Program Kesejahteraan Sosial di Indonesia:**\n• **PKH (Program Keluarga Harapan)** — Bantuan tunai bersyarat untuk keluarga miskin\n• **BPJS Kesehatan & Ketenagakerjaan** — Jaminan sosial nasional\n• **Kartu Indonesia Pintar (KIP)** — Akses pendidikan untuk siswa kurang mampu\n• **Rumah Singgah & LKSA** — Perlindungan anak terlantar\n• **BDT (Basis Data Terpadu)** — Data penerima manfaat sosial\n\n**Institusi Terkait:**\n• Kementerian Sosial RI\n• Dinas Sosial (Dinsos) tingkat provinsi/kabupaten\n• BBPPKS (Balai Besar Pendidikan dan Pelatihan Kesejahteraan Sosial)\n• Lembaga Swadaya Masyarakat (LSM) / NGO\n• UNICEF, UNDP, ILO (internasional)\n\n**Profesi Lulusan:**\nPekerja Sosial (Peksos) · Konselor · Peneliti Sosial · Staf LSM/NGO · Pegawai Kemensos · Fasilitator Komunitas · Akademisi\n\n**Tokoh Penting:**\n• **Jane Addams** — Pelopor pekerjaan sosial modern, pendiri Hull House (Nobel Perdamaian 1931)\n• **Mary Richmond** — Penulis "Social Diagnosis", buku teks peksos pertama\n• **Muriel Pumphrey** — Pengembang kurikulum pekerjaan sosial\n• **Ife Jim** — Ahli community development dan hak asasi manusia\n\n**Kata Kunci untuk Chat:** kesejahteraan sosial, pekerjaan sosial, kemiskinan, pemberdayaan masyarakat, kebijakan sosial`;
+    return `**Pertanyaan bagus!** 📖\n\nSaya sedang berjalan dalam Demo Mode. Untuk pertanyaan tentang: **"${question}"**\n\nTopik yang tersedia (21+ topik):\n• Kesejahteraan Sosial / Pekerjaan Sosial / Kemiskinan\n• Ilmu Politik / Demokrasi / Pemerintahan\n• Antropologi / Budaya / Etnografi\n• Geografi / Peta / Lingkungan\n• Filsafat / Etika / Logika\n• Pendidikan / Kurikulum / Pedagogi\n• Fisika / Kimia / Biologi\n• Matematika / Statistika / Kalkulus\n• Ekonomi / Manajemen / Bisnis\n• Hukum / Komunikasi / Sosiologi\n• Psikologi / Sejarah\n• Hubungan Internasional\n• Newton / Fotosintesis / DNA\n• Algoritma / Programming`;
   },
 
   summarize(text) {
@@ -315,7 +317,9 @@ function navigate(pageId) {
   if (page) page.classList.add('active');
   const navItem = document.querySelector(`.nav-item[data-page="${pageId}"]`);
   if (navItem) navItem.classList.add('active');
+  // Close sidebar on mobile
   document.getElementById('sidebar').classList.remove('open');
+  // Scroll to top
   window.scrollTo(0, 0);
 }
 
@@ -356,6 +360,7 @@ function appendMessage(text, role) {
   wrap.className = `message ${role === 'user' ? 'user-message' : 'bot-message'}`;
   const bubble = document.createElement('div');
   bubble.className = 'message-bubble';
+  // Simple markdown: **bold**, newlines
   bubble.innerHTML = text
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\n/g, '<br/>');
@@ -371,6 +376,7 @@ async function sendChat() {
   input.value = '';
   appendMessage(question, 'user');
   chatHistory.push({ role: 'user', content: question });
+
   showLoading();
   try {
     let answer;
@@ -394,6 +400,7 @@ async function sendChat() {
 async function runSummarize() {
   const text = document.getElementById('summarizeInput').value.trim();
   if (!text) { alert(t('alert_paste')); return; }
+
   showLoading();
   try {
     let points;
@@ -420,6 +427,7 @@ async function runQuiz() {
   const subject = document.getElementById('quizSubject').value;
   const count   = parseInt(document.getElementById('quizCount').value, 10);
   if (!topic) { alert(t('alert_topic')); return; }
+
   showLoading();
   try {
     let questions;
@@ -451,6 +459,7 @@ async function runQuiz() {
 async function runTips() {
   const challenge = document.getElementById('tipsChallenge').value.trim();
   const style     = document.getElementById('tipsStyle').value;
+
   showLoading();
   try {
     let tips;
@@ -481,6 +490,7 @@ function fakeDelay(ms) { return new Promise(r => setTimeout(r, ms)); }
 // ===== INIT =====
 document.addEventListener('DOMContentLoaded', () => {
 
+  // Navigation
   document.querySelectorAll('.nav-item').forEach(item => {
     item.addEventListener('click', e => {
       e.preventDefault();
@@ -488,23 +498,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Dashboard cards
   document.querySelectorAll('.feature-card').forEach(card => {
     card.addEventListener('click', () => navigate(card.dataset.target));
   });
 
+  // Hamburger
   document.getElementById('hamburger').addEventListener('click', () => {
     document.getElementById('sidebar').classList.toggle('open');
   });
 
+  // Chat
   document.getElementById('chatSend').addEventListener('click', sendChat);
   document.getElementById('chatInput').addEventListener('keydown', e => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
   });
 
+  // Summarize
   document.getElementById('summarizeBtn').addEventListener('click', runSummarize);
+
+  // Quiz
   document.getElementById('quizBtn').addEventListener('click', runQuiz);
+
+  // Tips
   document.getElementById('tipsBtn').addEventListener('click', runTips);
 
+  // Health check (sets live/demo mode)
   checkMode();
+
+  // Apply saved language on load
   setLang(currentLang);
 });
