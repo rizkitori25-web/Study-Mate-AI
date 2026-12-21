@@ -8,6 +8,7 @@
 </head>
 <body>
 
+  <!-- ===== SIDEBAR NAV ===== -->
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <span class="logo-icon">📚</span>
@@ -39,6 +40,7 @@
     </div>
   </nav>
 
+  <!-- ===== TOP BAR (mobile) ===== -->
   <header class="topbar">
     <button class="hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
     <span class="topbar-title">StudyMate AI</span>
@@ -49,8 +51,10 @@
     </div>
   </header>
 
+  <!-- ===== MAIN CONTENT ===== -->
   <main class="main-content" id="mainContent">
 
+    <!-- DASHBOARD -->
     <section class="page active" id="page-dashboard">
       <div class="page-header">
         <h1 data-i18n="dash_title">Welcome back, Student! 👋</h1>
@@ -84,6 +88,7 @@
       </div>
     </section>
 
+    <!-- AI STUDY CHAT -->
     <section class="page" id="page-chat">
       <div class="page-header">
         <h1>💬 <span data-i18n="nav_chat">AI Study Chat</span></h1>
@@ -104,6 +109,7 @@
       </div>
     </section>
 
+    <!-- SUMMARIZER -->
     <section class="page" id="page-summarize">
       <div class="page-header">
         <h1>📝 <span data-i18n="nav_summarize">Summarizer</span></h1>
@@ -120,6 +126,7 @@
       </div>
     </section>
 
+    <!-- PRACTICE QUESTIONS -->
     <section class="page" id="page-quiz">
       <div class="page-header">
         <h1>❓ <span data-i18n="nav_quiz">Practice Questions</span></h1>
@@ -158,6 +165,7 @@
       </div>
     </section>
 
+    <!-- STUDY TIPS -->
     <section class="page" id="page-tips">
       <div class="page-header">
         <h1>💡 <span data-i18n="nav_tips">Study Tips</span></h1>
@@ -185,6 +193,7 @@
 
   </main>
 
+  <!-- Loading overlay -->
   <div class="loading-overlay hidden" id="loadingOverlay">
     <div class="spinner"></div>
     <p id="loadingText">Thinking…</p>
