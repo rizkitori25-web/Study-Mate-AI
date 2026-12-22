@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StudyMate AI – Personal Study Assistant</title>
+  <title>StudyMate – Personal Study Assistant</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,14 +12,14 @@
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-header">
       <span class="logo-icon">📚</span>
-      <span class="logo-text">StudyMate AI</span>
+      <span class="logo-text">StudyMate</span>
     </div>
     <ul class="nav-links">
       <li><a href="#" class="nav-item active" data-page="dashboard">
         <span class="nav-icon">🏠</span><span data-i18n="nav_dashboard">Dashboard</span>
       </a></li>
       <li><a href="#" class="nav-item" data-page="chat">
-        <span class="nav-icon">💬</span><span data-i18n="nav_chat">AI Study Chat</span>
+        <span class="nav-icon">💬</span><span data-i18n="nav_chat">Study Chat</span>
       </a></li>
       <li><a href="#" class="nav-item" data-page="summarize">
         <span class="nav-icon">📝</span><span data-i18n="nav_summarize">Summarizer</span>
@@ -32,6 +32,7 @@
       </a></li>
     </ul>
     <div class="sidebar-footer">
+      <!-- Language Toggle -->
       <div class="lang-toggle">
         <button class="lang-btn active" id="btnEN" onclick="setLang('en')">🇬🇧 EN</button>
         <button class="lang-btn" id="btnID" onclick="setLang('id')">🇮🇩 ID</button>
@@ -43,7 +44,7 @@
   <!-- ===== TOP BAR (mobile) ===== -->
   <header class="topbar">
     <button class="hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
-    <span class="topbar-title">StudyMate AI</span>
+    <span class="topbar-title">StudyMate</span>
     <div class="topbar-right">
       <button class="lang-btn-mobile active" id="btnEN_m" onclick="setLang('en')">EN</button>
       <button class="lang-btn-mobile" id="btnID_m" onclick="setLang('id')">ID</button>
@@ -63,7 +64,7 @@
       <div class="cards-grid">
         <div class="feature-card" data-target="chat">
           <div class="card-icon">💬</div>
-          <h3 data-i18n="nav_chat">AI Study Chat</h3>
+          <h3 data-i18n="nav_chat">Study Chat</h3>
           <p data-i18n="dash_chat_desc">Ask any academic question and get a clear, step-by-step explanation instantly.</p>
           <button class="btn-primary" data-i18n="dash_chat_btn">Start Chatting</button>
         </div>
@@ -91,7 +92,7 @@
     <!-- AI STUDY CHAT -->
     <section class="page" id="page-chat">
       <div class="page-header">
-        <h1>💬 <span data-i18n="nav_chat">AI Study Chat</span></h1>
+        <h1>💬 <span data-i18n="nav_chat">Study Chat</span></h1>
         <p class="subtitle" data-i18n="chat_sub">Ask anything about your academic subjects.</p>
       </div>
       <div class="chat-container">
