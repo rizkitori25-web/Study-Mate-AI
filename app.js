@@ -1,6 +1,6 @@
- StudyMate AI — app.js
-   Ha/* ============================================================
-  ndles: routing, API calls, demo mode fallbacks, i18n
+/* ============================================================
+   StudyMate AI — app.js
+   Handles: routing, API calls, demo mode fallbacks, i18n
    ============================================================ */
 
 'use strict';
