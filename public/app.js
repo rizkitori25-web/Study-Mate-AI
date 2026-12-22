@@ -17,7 +17,7 @@ let currentLang = localStorage.getItem('lang') || 'en';
 const I18N = {
   en: {
     nav_dashboard: 'Dashboard',
-    nav_chat: 'AI Study Chat',
+    nav_chat: 'Study Chat',
     nav_summarize: 'Summarizer',
     nav_quiz: 'Practice Questions',
     nav_tips: 'Study Tips',
@@ -70,7 +70,7 @@ const I18N = {
   },
   id: {
     nav_dashboard: 'Dasbor',
-    nav_chat: 'Chat Belajar AI',
+    nav_chat: 'Chat Belajar',
     nav_summarize: 'Ringkasan',
     nav_quiz: 'Latihan Soal',
     nav_tips: 'Tips Belajar',
