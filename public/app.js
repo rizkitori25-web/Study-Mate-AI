@@ -158,6 +158,13 @@ function setLang(lang) {
   if(mbm) mbm.textContent = isLiveMode ? '🟢' : (lang==='id' ? 'Demo' : 'Demo');
 }
 
+// ===== LANGUAGE DETECTION (demo mode) =====
+// True when the UI is set to Indonesian, or when the typed text looks Indonesian.
+const ID_HINTS = /\b(saya|aku|yang|dan|tidak|susah|sulit|mudah|lupa|fokus|ujian|cemas|waktu|menunda|malas|belajar|kuliah|tugas|materi|sering|selalu|agar|supaya|bagaimana|kenapa|mengapa|gimana|bisa|ingin|kurang|capek|bosan|stres|takut|fotosintesis|sejarah|ekonomi|sosiologi|psikologi|hukum|perang|kalkulus|turunan|integral|biologi|kimia|fisika|matematika|statistika|algoritma|akuntansi|manajemen|politik|budaya|geografi|filsafat|pendidikan|sastra|ilmu|dunia|kemerdekaan|demokrasi|pancasila|negara|masyarakat|kesejahteraan|hubungan|komunikasi|antropologi|pemrograman|persamaan|bilangan|dasar)\b/;
+function useIndonesian(text) {
+  return currentLang === 'id' || ID_HINTS.test((text || '').toLowerCase());
+}
+
 // ===== DEMO RESPONSES =====
 const DEMO = {
   chat(question) {
@@ -222,6 +229,7 @@ const DEMO = {
   },
 
   quiz(topic, subject, count) {
+    if (useIndonesian(topic)) return DEMO.quizId(topic, subject, count);
     const templates = {
       science: [
         { q: `What is the basic unit of life in ${topic}?`, a: 'The cell is the basic unit of life.' },
@@ -264,11 +272,52 @@ const DEMO = {
     return pool.slice(0, Math.min(count, pool.length));
   },
 
+  quizId(topic, subject, count) {
+    const templates = {
+      science: [
+        { q: `Apa unit dasar kehidupan yang berkaitan dengan ${topic}?`, a: 'Sel adalah unit dasar kehidupan.' },
+        { q: `Jelaskan peran ${topic} dalam makhluk hidup.`, a: 'Berperan dalam struktur, fungsi, dan keseimbangan (homeostasis) organisme.' },
+        { q: `Proses apa yang menjadi sumber energi utama bagi ${topic}?`, a: 'Respirasi seluler (atau fotosintesis pada tumbuhan).' },
+        { q: `Bagaimana ${topic} berinteraksi dengan lingkungannya?`, a: 'Melalui pertukaran materi dan energi dengan lingkungan sekitar.' },
+        { q: `Apa yang terjadi jika ${topic} berhenti berfungsi?`, a: 'Organisme akan mengalami gangguan fungsi atau mati.' },
+        { q: `Sebutkan dua sifat atau ciri dari ${topic}.`, a: 'Bervariasi menurut konteks. Pertimbangkan struktur dan fungsinya.' },
+        { q: `Bandingkan ${topic} dengan konsep lain yang berkaitan.`, a: 'Lihat persamaan dalam fungsi dan perbedaan dalam struktur.' },
+        { q: `Mengapa ${topic} penting dalam ilmu pengetahuan?`, a: 'Membantu menjelaskan fenomena alam dan mendukung penelitian lebih lanjut.' },
+        { q: `Alat apa yang digunakan untuk mempelajari ${topic}?`, a: 'Mikroskop, sensor, dan peralatan laboratorium, tergantung bidangnya.' },
+        { q: `Rancang sebuah percobaan untuk menguji hipotesis tentang ${topic}.`, a: 'Tentukan variabel, kelompok kontrol, dan hasil yang diharapkan.' },
+      ],
+      math: [
+        { q: `Sebutkan rumus utama yang digunakan dalam ${topic}.`, a: 'Bervariasi. Tuliskan rumus dari buku teks, lalu latih penerapannya.' },
+        { q: `Hitung: jika ${topic} bernilai 5, berapa 3 kali nilai itu dikurangi 7?`, a: '3 × 5 − 7 = 8' },
+        { q: `Apa domain dan range dalam konteks ${topic}?`, a: 'Domain: semua masukan yang valid. Range: semua keluaran yang mungkin.' },
+        { q: `Berikan contoh ${topic} dalam kehidupan sehari-hari.`, a: 'Pikirkan situasi seperti berbelanja, membangun, atau komputasi.' },
+        { q: `Apa operasi kebalikan (invers) dari ${topic}?`, a: 'Cari operasi yang "membatalkan" operasi yang diberikan.' },
+        { q: `Bagaimana cara menggambar grafik ${topic}?`, a: 'Tentukan titik-titik penting dan titik potong, lalu gambar garis atau kurvanya.' },
+        { q: `Buktikan bahwa ${topic} memenuhi sifat komutatif (jika berlaku).`, a: 'Tunjukkan a + b = b + a atau a × b = b × a dengan contoh.' },
+        { q: `Kapan ${topic} tidak memiliki penyelesaian?`, a: 'Saat persamaan menghasilkan kontradiksi (misalnya 0 = 1).' },
+        { q: `Sederhanakan sebuah bentuk yang melibatkan ${topic}.`, a: 'Gabungkan suku sejenis dan terapkan urutan operasi.' },
+        { q: `Apa kesalahan yang sering dilakukan mahasiswa pada ${topic}?`, a: 'Kesalahan tanda, lupa mendistribusikan, dan melewatkan langkah.' },
+      ],
+      general: [
+        { q: `Apa konsep utama di balik ${topic}?`, a: 'Lihat definisi inti dari materi kuliahmu.' },
+        { q: `Mengapa ${topic} penting dalam bidangnya?`, a: 'Pertimbangkan penerapan dan dampaknya pada bidang tersebut.' },
+        { q: `Sebutkan tiga ciri utama ${topic}.`, a: 'Identifikasi ciri khasnya dari catatanmu.' },
+        { q: `Bandingkan ${topic} dengan konsep lain yang pernah kamu pelajari.`, a: 'Cari persamaan dan perbedaan dalam definisi dan penerapannya.' },
+        { q: `Berikan contoh nyata ${topic} dalam kehidupan.`, a: 'Pikirkan di mana konsep ini muncul di luar ruang kuliah.' },
+        { q: `Apa keterbatasan atau kritik terhadap ${topic}?`, a: 'Pertimbangkan hal yang tidak dapat dijelaskan oleh konsep ini.' },
+        { q: `Bagaimana ${topic} berkembang dalam sejarah?`, a: 'Pikirkan siapa yang pertama menjelaskannya dan bagaimana gagasannya berkembang.' },
+        { q: `Bagaimana kamu menjelaskan ${topic} kepada orang yang belum mengenal bidang ini?`, a: 'Gunakan analogi sederhana dan hindari istilah teknis.' },
+        { q: `Pertanyaan apa yang dapat dijawab oleh ${topic}?`, a: 'Fokus pada masalah yang ingin dipecahkan oleh konsep ini.' },
+        { q: `Jika ${topic} tidak ada, apa yang akan berbeda?`, a: 'Pertimbangkan dampaknya pada bidang ilmu dan kehidupan sehari-hari.' },
+      ]
+    };
+    const pool = templates[subject] || templates.general;
+    return pool.slice(0, Math.min(count, pool.length));
+  },
+
   tips(challenge, style) {
-    // Use Indonesian when the UI language is ID, or when the typed challenge looks Indonesian.
     const c = (challenge || '').toLowerCase();
-    const idWords = /\b(saya|aku|yang|dan|tidak|susah|sulit|mudah|lupa|fokus|ujian|cemas|waktu|menunda|malas|belajar|kuliah|tugas|materi|sering|selalu|agar|supaya|bagaimana|kenapa|mengapa|gimana|bisa|ingin|kurang|capek|bosan|stres|takut)\b/;
-    if (currentLang === 'id' || idWords.test(c)) return DEMO.tipsId(c, style);
+    if (useIndonesian(c)) return DEMO.tipsId(c, style);
     const baseTips = {
       visual: [
         'Create mind maps to connect ideas visually before reviewing notes.',
