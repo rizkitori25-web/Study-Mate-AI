@@ -265,6 +265,10 @@ const DEMO = {
   },
 
   tips(challenge, style) {
+    // Use Indonesian when the UI language is ID, or when the typed challenge looks Indonesian.
+    const c = (challenge || '').toLowerCase();
+    const idWords = /\b(saya|aku|yang|dan|tidak|susah|sulit|mudah|lupa|fokus|ujian|cemas|waktu|menunda|malas|belajar|kuliah|tugas|materi|sering|selalu|agar|supaya|bagaimana|kenapa|mengapa|gimana|bisa|ingin|kurang|capek|bosan|stres|takut)\b/;
+    if (currentLang === 'id' || idWords.test(c)) return DEMO.tipsId(c, style);
     const baseTips = {
       visual: [
         'Create mind maps to connect ideas visually before reviewing notes.',
@@ -306,6 +310,51 @@ const DEMO = {
         tips.unshift('Practice under exam conditions: timed past papers in a quiet room, then review answers.');
       else if (c.includes('time') || c.includes('procrastin') || c.includes('plan'))
         tips.unshift('Break your study sessions into 25-minute blocks and schedule them in your calendar.');
+    }
+    return tips.slice(0, 5);
+  },
+
+  tipsId(c, style) {
+    const baseTips = {
+      visual: [
+        'Buat peta konsep (mind map) untuk menghubungkan ide sebelum mengulang catatan.',
+        'Gunakan kode warna: satu warna untuk setiap mata kuliah atau topik.',
+        'Gambar diagram dan alur (flowchart) untuk menjelaskan sebuah proses.',
+        'Tonton video atau animasi pembelajaran untuk memperkuat pemahaman konsep.',
+        'Buat kartu belajar (flashcard) dengan gambar, grafik, atau diagram, bukan hanya teks.',
+      ],
+      auditory: [
+        'Rekam dirimu menjelaskan sebuah topik, lalu putar ulang saat di perjalanan.',
+        'Belajar bersama teman dan saling menjelaskan konsep dengan suara keras.',
+        'Gunakan aplikasi text-to-speech untuk mendengarkan catatanmu.',
+        'Ikut atau buat kelompok belajar untuk mengulang materi lewat diskusi.',
+        'Buat rima atau lagu singkat untuk menghafal istilah penting.',
+      ],
+      'reading/writing': [
+        'Tulis ulang catatanmu dengan kata-katamu sendiri setelah kuliah. Cara ini membantu daya ingat.',
+        'Tulis ringkasan satu halaman untuk setiap bab yang kamu baca.',
+        'Buat daftar istilah penting beserta artinya untuk setiap mata kuliah.',
+        'Jawab soal-soal ujian tahun lalu dengan kalimat lengkap.',
+        'Buat jurnal belajar untuk mencatat apa yang kamu pelajari setiap hari.',
+      ],
+      kinesthetic: [
+        'Kerjakan banyak soal dan contoh. Praktik langsung lebih efektif daripada hanya membaca.',
+        'Buat model atau gunakan benda nyata untuk mewakili ide yang abstrak.',
+        'Istirahat singkat setiap 25–30 menit (Teknik Pomodoro).',
+        'Ajarkan konsep itu kepada teman, seolah-olah kamu adalah dosennya.',
+        'Gunakan aplikasi atau simulasi agar kamu bisa berinteraksi langsung dengan materi.',
+      ],
+    };
+    const tips = [...(baseTips[style] || baseTips['reading/writing'])];
+    if (c) {
+      if (/lupa|ingat|hafal|memori/.test(c))
+        tips.unshift('Gunakan pengulangan berjarak (spaced repetition): ulangi materi setelah 1 hari, 3 hari, 1 minggu, lalu 1 bulan.');
+      else if (/fokus|konsentrasi|terganggu|distraksi|ngantuk|bosan/.test(c))
+        tips.unshift('Coba Teknik Pomodoro: belajar fokus 25 menit, lalu istirahat 5 menit. Taruh ponsel di ruangan lain.');
+      else if (/ujian|cemas|gugup|stres|takut|panik|nervous/.test(c))
+        tips.unshift('Latihan seperti kondisi ujian: kerjakan soal lama dengan batas waktu di tempat tenang, lalu periksa jawabanmu.');
+      else if (/waktu|menunda|malas|jadwal|rencana|deadline|tugas/.test(c))
+        tips.unshift('Bagi waktu belajar menjadi blok 25 menit dan masukkan ke jadwal atau kalender kamu.');
     }
     return tips.slice(0, 5);
   }
